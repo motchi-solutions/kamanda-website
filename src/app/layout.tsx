@@ -86,6 +86,15 @@ export const metadata: Metadata = {
     : { index: false, follow: false },
 };
 
+/* Site name for Google results: the short brand shown above the title. */
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: site.shortName,
+  alternateName: site.name,
+  url: site.url,
+};
+
 /* Organization details for search engines. Only facts shown on the site. */
 const organizationJsonLd = {
   "@context": "https://schema.org",
@@ -113,6 +122,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <JsonLd data={organizationJsonLd} />
+        <JsonLd data={websiteJsonLd} />
         <SiteIntro />
         <ContactNavigationProvider>
           <div className="site-content">{children}</div>
