@@ -4,7 +4,7 @@ The shared rules are in [AGENTS.md](AGENTS.md). This file holds the rules that a
 
 ## Project
 
-- Website for Kamanda Management LLC, a management and business consultancy for the UAE, KSA and the Gulf. Production origin: `https://kamandagroup.com`.
+- Website for Kamanda Management LLC, a management and business consultancy for the UAE, KSA and the Gulf. Production origin: `https://www.kamandagroup.com`.
 - Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, React Compiler, `next/font` (Manrope, Cormorant Garamond), Lucide icons via `react-icons/lu`, PDFKit for legal PDFs. Node 26 (`.nvmrc`).
 - Branch model: develop flow. `develop` deploys to Vercel Preview, `main` to Production.
 - Architecture, contact form and imagery notes are in [docs/](docs/).
