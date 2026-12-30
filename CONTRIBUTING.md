@@ -2,11 +2,11 @@
 
 ## Workflow and review
 
-Use `develop` as the integration branch. Create a focused branch from its current state: `feat/short-description`, `fix/short-description`, `polish/short-description`, or `docs/short-description`. Preserve unrelated local changes. Open a pull request targeting `develop`; coordinate release/promotion with the repository maintainers rather than assuming a production branch.
+Use `develop` as the integration branch. Create a focused branch from its current state, named as `AGENTS.md` says: `feature/short-description`, `fix/short-description` or `chore/short-description`. Preserve unrelated local changes. Open a pull request targeting `develop`; `main` is Production, so coordinate releases with the repository maintainers.
 
-Describe the problem, resulting behavior, affected routes, validation performed, and remaining limitations. Include screenshots for visible changes when browser validation is in scope. Document dependency/configuration changes and update the relevant handoff notes. Use concise imperative commits, optionally prefixed with `feat:`, `fix:`, `style:`, `docs:`, or `chore:`. Avoid unrelated changes in the same commit.
+Describe the problem, resulting behavior, affected routes, validation performed, and remaining limitations. Include screenshots for visible changes when browser validation is in scope. Document dependency/configuration changes and update the relevant handoff notes. Write commits as `type(scope): summary`, for example `fix(ui): correct button alignment`. Avoid unrelated changes in the same commit.
 
-Run `npm run lint` and fix all errors before handing off. This development stage explicitly defers build, browser, and responsive validation to a separate final pass; do not claim those checks ran for a lint-only change. CODEOWNERS assigns repository-wide review ownership to `@motchi-solutions/websites-admin`.
+Run `npm run lint`, `npm run typecheck` and `npm run build`, and fix all errors before handing off. For visible changes, check the page in a browser at phone and desktop sizes when you can. Say which checks ran, and never claim one that did not. CODEOWNERS assigns repository-wide review ownership to `@motchi-solutions/websites-admin`.
 
 ## Implementation conventions
 
@@ -14,7 +14,7 @@ Run `npm run lint` and fix all errors before handing off. This development stage
 - Use strict TypeScript, existing `@/` aliases, and the repository's formatting style. Avoid `any`, lint suppression, and unnecessary abstractions.
 - Keep route files thin. Shared layout belongs in `components/layout`; page sections belong in `components/pages/home`, `about`, or `services`. Use `components/ui` for small, genuinely shared components.
 - Default to Server Components. Use Client Components only for browser APIs, state, effects, or event handling: pathname-aware links, mobile disclosure behavior, viewport reveals, and counters are current examples. Pass server-rendered children to client wrappers rather than making whole pages client-side.
-- Do not add dependencies without a clear need. This pass adds only `react-icons`; prefer named imports from `react-icons/lu` for consistent outline icons. Do not replace logos or brand artwork with interface icons.
+- Do not add dependencies without a clear need. Prefer named imports from `react-icons/lu` for consistent outline icons. Do not replace logos or brand artwork with interface icons.
 - Keep `package.json` and `package-lock.json` synchronized using npm. Do not remove existing required packages or introduce another lockfile.
 
 ## Styling and accessibility
@@ -33,4 +33,4 @@ Metadata must remain deterministic by route. Never derive it from the region coo
 
 Use local, licensed images through `next/image` with appropriate dimensions or `fill` plus `sizes`. Keep only the hero eager/high-priority; below-fold images stay lazy. Do not reuse hero sources for lazy images lower on the same page. Provide meaningful alt text for informative images and `alt=""` for decorative images. Do not hotlink production photography. See [hero imagery](docs/hero-imagery.md) for asset paths and replacement/cache guidance. All four homepage services already have local photography.
 
-The enquiry form must remain explicitly unavailable until a real submission handler exists. Do not add a false success state. Never commit environment secrets or manufacture a footer-credit URL or GitHub reviewer identity.
+The enquiry form posts to `/api/contact` (see [contact enquiries](docs/contact.md)). Show success only after the server accepts the enquiry, never a false success state. Never commit environment secrets or manufacture a footer-credit URL or GitHub reviewer identity.
