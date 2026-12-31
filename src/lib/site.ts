@@ -1,4 +1,5 @@
-/* Site identity. Shared Motchi standard (AGENTS.md, "Website standard"). */
+/* Site identity. Shared Motchi standard
+   (docs/agents/website-standard.md). */
 export const site = {
     name: "Kamanda Management LLC",
     shortName: "Kamanda",
@@ -8,7 +9,8 @@ export const site = {
         "Kamanda Management LLC provides project management, construction support, technology and AI adoption, and specialized business solutions.",
 } as const;
 
-/* Site URLs and indexing. Shared Motchi standard (AGENTS.md, "Website standard").
+/* Site URLs and indexing. Shared Motchi standard
+   (docs/agents/website-standard.md).
 
    The production origin is set in site.url, so no environment variable is
    needed. SITE_URL (server-only, optional) overrides it, for example for
