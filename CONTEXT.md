@@ -35,7 +35,7 @@ The platform rules every Motchi website shares (hosting, SEO, analytics, forms, 
 - Only the two `NEXT_PUBLIC_*` contact keys are public. All other contact variables stay server-side. See [README.md](README.md) and [docs/contact.md](docs/contact.md).
 - Technology and AI enquiries also notify Motchi. Do not change recipients without asking.
 - Motchi is mentioned as a technology partner. Keep that wording factual.
-- The footer credit links to Motchi with tracking tags: `https://www.motchi.ca/?utm_source=kamanda&utm_medium=referral&utm_campaign=client-footer`. Keep this format if you change the footer.
+- The footer credit links to Motchi with tracking tags: `https://www.motchi.ca/websites?utm_source=kamanda&utm_medium=referral&utm_campaign=client-footer`. Keep this format if you change the footer.
 
 ## Design skills
 
